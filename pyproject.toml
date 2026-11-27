@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gapcarve"
+version = "0.1.0"
+description = "Disk-image file carver that rejoins fragmented PNG and ZIP files by CRC-checked gap search."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "gapcarve contributors" }]
+keywords = ["digital-forensics", "file-carving", "incident-response", "dfxml"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Security",
+    "Topic :: System :: Recovery Tools",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6"]
+
+[project.scripts]
+gapcarve = "gapcarve.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gapcarve"]
+
+[tool.pytest.ini_options]
+addopts = "-q -p no:cacheprovider --basetemp=.tmp/pytest"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
